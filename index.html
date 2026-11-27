@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priority CPU Scheduling Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="logo">⚡</div>
+<h1>CPU Scheduler</h1>
+<p>
+Visualize how processes are prioritized and executed by the CPU
+</p>
+<div class="algorithm-badge">
+Priority Scheduling • Non-Preemptive
+</div>
+</header>
+<main class="container">
+<!-- PROCESS INPUT -->
+<section class="card">
+<div class="section-title">
+<div class="section-icon">⚙</div>
+<h2>Process Configuration</h2>
+</div>
+<p class="description">
+Enter the arrival time, burst time, and priority of each process.
+</p>
+<div class="configuration">
+<div>
+<label for="processCount">
+Number of Processes
+</label>
+<input
+type="number"
+id="processCount"
+min="1"
+placeholder="e.g. 3"
+>
+</div>
+<button id="generateBtn">
++ Generate Processes
+</button>
+</div>
+<div class="priority-note">
+<strong>Priority Rule:</strong>
+A lower numerical value means a higher priority.
+For example, Priority 1 is higher than Priority 2.
+</div>
+<div id="errorMessage"></div>
+<div id="processInputs"></div>
+<button
+id="analyzeBtn"
+style="display:none;"
+>
+▶ Analyze Schedule
+</button>
+</section>
+<!-- RESULTS -->
+<div id="results" style="display:none;">
+<!-- SUMMARY -->
+<div class="summary-grid">
+<div class="summary-card">
+<div class="summary-label">
+Average Waiting Time
+</div>
+<span
+class="summary-value"
+id="averageWaiting"
+></span>
+<span class="unit">
+time units
+</span>
+</div>
+<div class="summary-card">
+<div class="summary-label">
+Average Turnaround Time
+</div>
+<span
+class="summary-value"
+id="averageTurnaround"
+></span>
+<span class="unit">
+time units
+</span>
+</div>
+</div>
+<!-- RESULTS TABLE -->
+<section class="card">
+<div class="section-title">
+<div class="section-icon">▦</div>
+<h2>Process Results</h2>
+</div>
+<p class="description">
+Results calculated using Non-Preemptive Priority Scheduling.
+</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Process</th>
+<th>Arrival Time</th>
+<th>Burst Time</th>
+<th>Priority</th>
+<th>Waiting Time</th>
+<th>Turnaround Time</th>
+</tr>
+</thead>
+<tbody id="resultsTable"></tbody>
+</table>
+</div>
+</section>
+<!-- GANTT CHART -->
+<section class="card">
+<div class="section-title">
+<div class="section-icon">▤</div>
+<h2>CPU Timeline</h2>
+</div>
+<p class="description">
+Hover over a CPU segment to inspect the process and Ready Queue.
+</p>
+<div class="gantt-container">
+<div id="ganttChart"></div>
+</div>
+<!-- CPU STATUS -->
+<div id="readyQueueInfo">
+<div class="section-title">
+<div class="section-icon">◎</div>
+<h3>CPU Status</h3>
+</div>
+<div class="status-grid">
+<div class="status-item">
+<span class="status-label">
+Time
+</span>
+<span
+class="status-value"
+id="hoverTime"
+></span>
+</div>
+<div class="status-item">
+<span class="status-label">
+CPU
+</span>
+<span
+class="status-value"
+id="cpuProcess"
+></span>
+</div>
+<div class="status-item">
+<span class="status-label">
+Start Time
+</span>
+<span
+class="status-value"
+id="startTime"
+></span>
+</div>
+<div class="status-item">
+<span class="status-label">
+End Time
+</span>
+<span
+class="status-value"
+id="endTime"
+></span>
+</div>
+</div>
+<div class="queue-section">
+<strong>Ready Queue:</strong>
+<span id="readyQueue"></span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer>
+<p>
+Non-Preemptive Priority CPU Scheduling Algorithm Simulator
+</p>
+<p style="margin-top: 12px;">
+<strong>Group Leader:</strong>
+Avellaneda, Aravela D.
+</p>
+<p style="margin-top: 6px;">
+<strong>Group Members:</strong>
+Cascas, Carl Euresse C. •
+Lagahid, Rancey Xar M. •
+Pablo, Nap Karl C. •
+Victorino, Joselito Gabriel •
+Manalo, Ace Harold R.
+</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
